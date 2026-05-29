@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Bsport | Đỉnh cao cá cược thể thao & Sòng bài trực tuyến</title>
+  <!-- Google Fonts + Font Awesome 6 -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0A0E17;
+      color: #EFF3F8;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    /* custom scroll */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #141C2C;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #F9B81B;
+      border-radius: 8px;
+    }
+
+    /* gradient glow effects */
+    .glow-text {
+      background: linear-gradient(135deg, #F9B81B, #FFD966);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .glass-card {
+      background: rgba(18, 25, 40, 0.75);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(249, 184, 27, 0.2);
+      border-radius: 32px;
+      transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    }
+    .glass-card:hover {
+      border-color: #F9B81B;
+      transform: translateY(-6px);
+      box-shadow: 0 20px 35px -12px rgba(0,0,0,0.5), 0 0 0 1px rgba(249,184,27,0.2);
+    }
+
+    .btn-primary {
+      background: linear-gradient(105deg, #F9B81B, #F59E0B);
+      border: none;
+      color: #0A0E17;
+      font-weight: 700;
+      padding: 12px 28px;
+      border-radius: 60px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 8px 18px rgba(249,184,27,0.25);
+    }
+    .btn-primary:hover {
+      transform: scale(1.02);
+      box-shadow: 0 12px 24px rgba(249,184,27,0.4);
+      background: linear-gradient(105deg, #FFC84D, #F9B81B);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid #F9B81B;
+      color: #F9B81B;
+      font-weight: 600;
+      padding: 10px 24px;
+      border-radius: 60px;
+      transition: all 0.2s;
+    }
+    .btn-outline:hover {
+      background: rgba(249,184,27,0.1);
+      border-color: #FFDA77;
+      color: #FFDA77;
+    }
+
+    .section-title {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      letter-spacing: -0.02em;
+    }
+    .section-sub {
+      color: #9AA6B9;
+      max-width: 650px;
+      margin: 0 auto 2.5rem auto;
+    }
+
+    @media (max-width: 768px) {
+      .section-title {
+        font-size: 1.9rem;
+      }
+    }
+
+    /* animated background element */
+    .bg-glow-sphere {
+      position: fixed;
+      width: 70vw;
+      height: 70vw;
+      background: radial-gradient(circle, rgba(249,184,27,0.08) 0%, rgba(10,14,23,0) 70%);
+      top: -20%;
+      right: -20%;
+      z-index: -2;
+      pointer-events: none;
+    }
+    .bg-glow-sphere-left {
+      left: -20%;
+      top: 40%;
+      width: 60vw;
+      height: 60vw;
+      background: radial-gradient(circle, rgba(0,100,255,0.05) 0%, rgba(10,14,23,0) 70%);
+      position: fixed;
+      z-index: -2;
+    }
+
+    /* navigation */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 5%;
+      backdrop-filter: blur(16px);
+      background: rgba(10, 14, 23, 0.75);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid rgba(249,184,27,0.2);
+    }
+    .logo a {
+      font-size: 1.9rem;
+      font-weight: 800;
+      text-decoration: none;
+      background: linear-gradient(135deg, #FFF8E7, #F9B81B);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.5px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
+    .nav-links a {
+      color: #EFF3F8;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.2s;
+    }
+    .nav-links a:hover {
+      color: #F9B81B;
+    }
+    .nav-buttons {
+      display: flex;
+      gap: 1rem;
+    }
+    .menu-icon {
+      display: none;
+      font-size: 1.7rem;
+      cursor: pointer;
+      color: #F9B81B;
+    }
+    @media (max-width: 950px) {
+      .nav-links {
+        position: fixed;
+        top: 72px;
+        left: -100%;
+        width: 70%;
+        height: 100vh;
+        background: #0E1422;
+        flex-direction: column;
+        padding: 2rem;
+        transition: 0.3s;
+        box-shadow: 4px 0 30px rgba(0,0,0,0.7);
+        backdrop-filter: blur(20px);
+        gap: 2rem;
+        align-items: flex-start;
+        border-right: 1px solid #F9B81B;
+        z-index: 99;
+      }
+      .nav-links.active {
+        left: 0;
+      }
+      .nav-buttons {
+        margin-left: auto;
+      }
+      .menu-icon {
+        display: block;
+      }
+    }
+
+    /* hero */
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      padding: 3rem 5% 5rem;
+      gap: 2rem;
+    }
+    .hero-left {
+      flex: 1.2;
+    }
+    .hero-right {
+      flex: 0.9;
+      background: linear-gradient(145deg, #121B2A, #0A0F18);
+      border-radius: 48px;
+      padding: 2rem;
+      border: 1px solid rgba(249,184,27,0.3);
+      box-shadow: 0 25px 40px -20px black;
+    }
+    .badge-pagcor {
+      display: inline-block;
+      background: #1F2A3E;
+      padding: 6px 16px;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      margin-bottom: 1.2rem;
+      letter-spacing: 0.5px;
+    }
+    .hero h1 {
+      font-size: 3.5rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 1.2rem;
+    }
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 2.4rem; }
+    }
+    .hero-stats {
+      display: flex;
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    .stat-item h3 {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: #F9B81B;
+    }
+
+    /* provider cards */
+    .providers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.8rem;
+      margin-top: 1rem;
+    }
+    .provider-card {
+      background: #111827;
+      border-radius: 28px;
+      padding: 1.5rem;
+      text-align: center;
+      transition: all 0.2s;
+      border: 1px solid #1F2A3E;
+    }
+    .provider-card i {
+      font-size: 3rem;
+      color: #F9B81B;
+      margin-bottom: 1rem;
+    }
+    .match-card {
+      background: #0F1622;
+      border-radius: 24px;
+      padding: 1.3rem;
+      transition: 0.2s;
+      border-left: 4px solid #F9B81B;
+    }
+    .flex-between {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .odds-badge {
+      background: #1E293B;
+      padding: 4px 12px;
+      border-radius: 40px;
+      font-weight: 700;
+      color: #F9B81B;
+    }
+    footer {
+      background: #070B12;
+      border-top: 1px solid #1F2A3E;
+      padding: 3rem 5% 2rem;
+      margin-top: 3rem;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+    }
+    .social-links a {
+      color: #A0AEC0;
+      font-size: 1.5rem;
+      margin-right: 1.2rem;
+      transition: 0.2s;
+    }
+    .social-links a:hover { color: #F9B81B; }
+    .footer-bottom {
+      text-align: center;
+      padding-top: 2rem;
+      font-size: 0.8rem;
+      border-top: 1px solid #1A2332;
+      margin-top: 2rem;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+    .fade-up {
+      animation: fadeUp 0.6s ease forwards;
+    }
+  </style>
+</head>
+<body>
+<div class="bg-glow-sphere"></div>
+<div class="bg-glow-sphere-left"></div>
+
+<!-- navbar -->
+<nav class="navbar">
+  <div class="logo"><a href="https://bsport.vin/" target="_blank">Bsport<span style="color:#F9B81B;">.vin</span></a></div>
+  <div class="menu-icon" id="mobileMenuBtn"><i class="fas fa-bars"></i></div>
+  <div class="nav-links" id="navLinks">
+    <a href="#">Trang chủ</a>
+    <a href="#">Thể thao</a>
+    <a href="#">Casino</a>
+    <a href="#">Khuyến mãi</a>
+    <a href="#">Hỗ trợ</a>
+  </div>
+  <div class="nav-buttons">
+    <button class="btn-outline" style="padding:8px 20px;" onclick="window.open('https://bsport.vin/', '_blank')">Đăng nhập</button>
+    <button class="btn-primary" style="padding:8px 22px;" onclick="window.open('https://bsport.vin/', '_blank')">Đăng ký</button>
+  </div>
+</nav>
+
+<!-- hero section -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="badge-pagcor"><i class="fas fa-shield-alt"></i> Giấy phép PAGCOR | Hoạt động hợp pháp</div>
+    <h1>Chơi đỉnh cao, <span class="glow-text">thắng lớn</span> cùng <br>Bsport – Sân chơi số 1 Châu Á</h1>
+    <p style="font-size:1.1rem; color:#B9C3D4; margin-bottom:1rem;">Hơn 3.5 triệu thành viên · Công nghệ SSL 128-bit · Hàng ngàn kèo thể thao mỗi ngày</p>
+    <div class="hero-stats">
+      <div class="stat-item"><h3>3.5M+</h3><p>Người chơi</p></div>
+      <div class="stat-item"><h3>2015</h3><p>Năm thành lập</p></div>
+      <div class="stat-item"><h3>#1</h3><p>Nhà cái uy tín</p></div>
+    </div>
+    <div style="display: flex; gap: 1.2rem; margin-top: 2rem;">
+      <button class="btn-primary" onclick="window.open('https://bsport.vin/', '_blank')"><i class="fas fa-bolt"></i> Tham gia ngay</button>
+      <button class="btn-outline" onclick="document.getElementById('sportsbook').scrollIntoView({behavior:'smooth'})"><i class="fas fa-futbol"></i> Khám phá sảnh cược</button>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div style="text-align:center;"><i class="fas fa-trophy" style="font-size: 3rem; color: #F9B81B;"></i></div>
+    <h3 style="margin: 1rem 0 0.5rem;">Ưu đãi nạp đầu 150%</h3>
+    <p>Thưởng chào mừng lên đến 3,000,000 VND cho thành viên mới. Điều kiện minh bạch, rút nhanh 5 phút.</p>
+    <hr style="margin: 1rem 0; border-color:#1F2A3E">
+    <div class="flex-between"><span><i class="fas fa-check-circle" style="color:#F9B81B;"></i> SSL 128-bit</span><span><i class="fas fa-headset"></i> Hỗ trợ 24/7</span><span><i class="fas fa-mobile-alt"></i> App di động</span></div>
+  </div>
+</section>
+
+<!-- Sportsbook providers section -->
+<section style="padding: 2rem 5% 3rem;" id="sportsbook">
+  <div style="text-align: center;">
+    <span class="badge-pagcor" style="background:#1E293B;"><i class="fas fa-dice-d6"></i> Tinh hoa thể thao</span>
+    <h2 class="section-title">Sảnh cược <span class="glow-text">hàng đầu thế giới</span></h2>
+    <p class="section-sub">Hợp tác cùng các nhà cung cấp giải trí danh tiếng, mang đến trải nghiệm đẳng cấp quốc tế</p>
+  </div>
+  <div class="providers-grid">
+    <div class="provider-card"><i class="fas fa-futbol"></i><h3>B-Sports</h3><p>Tỷ lệ cược cực nét, giao diện chuyên nghiệp</p></div>
+    <div class="provider-card"><i class="fas fa-basketball-ball"></i><h3>SBO-Sports</h3><p>Hàng trăm giải đấu lớn nhỏ, live betting</p></div>
+    <div class="provider-card"><i class="fas fa-baseball-ball"></i><h3>FB-Sports</h3><p>Thống kê chuyên sâu, kèo thơm mỗi ngày</p></div>
+    <div class="provider-card"><i class="fas fa-table-tennis"></i><h3>SABA-Sports</h3><p>Esports & thể thao ảo, đa dạng kèo</p></div>
+  </div>
+</section>
+
+<!-- Live Matches & Odds Preview (dynamic feel) -->
+<section style="padding: 2rem 5% 3rem; background: rgba(0,0,0,0.2);">
+  <div style="text-align: center;">
+    <h2 class="section-title">Kèo thơm <span class="glow-text">hôm nay</span></h2>
+    <p class="section-sub">Cập nhật tỷ lệ hấp dẫn, cược sớm nhận ưu đãi hoàn trả không giới hạn</p>
+  </div>
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 1rem;">
+    <div class="match-card">
+      <div class="flex-between"><span>⚽ Ngoại Hạng Anh</span><span class="odds-badge">Live</span></div>
+      <h3 style="margin: 12px 0;">Liverpool vs Manchester City</h3>
+      <div class="flex-between"><span>Kèo châu Á</span><span style="font-weight:700;">0 : 0.5</span><span>1.98</span></div>
+      <div class="flex-between mt-2"><span>Tài xỉu 2.75</span><span>1.92 - 1.94</span><button class="btn-outline" style="padding:4px 14px;" onclick="window.open('https://bsport.vin/', '_blank')">Cược ngay</button></div>
+    </div>
+    <div class="match-card">
+      <div class="flex-between"><span>🏀 NBA</span><span class="odds-badge">Đang hot</span></div>
+      <h3 style="margin: 12px 0;">LA Lakers vs Golden State</h3>
+      <div class="flex-between"><span>Kèo điểm số</span><span>Over 223.5</span><span>1.87</span></div>
+      <div class="flex-between mt-2"><span>Chấp</span><span>Lakers -2.5</span><button class="btn-outline" style="padding:4px 14px;" onclick="window.open('https://bsport.vin/', '_blank')">Cược ngay</button></div>
+    </div>
+    <div class="match-card">
+      <div class="flex-between"><span>🎾 ATP Finals</span><span class="odds-badge">Siêu kèo</span></div>
+      <h3 style="margin: 12px 0;">Carlos Alcaraz vs Novak Djokovic</h3>
+      <div class="flex-between"><span>1X2</span><span>2.10 - 1.80</span><span>Handicap</span></div>
+      <div class="flex-between mt-2"><span>Tổng game</span><span>Trên 21.5</span><button class="btn-outline" style="padding:4px 14px;" onclick="window.open('https://bsport.vin/', '_blank')">Cược ngay</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- casino & game partners -->
+<section style="padding: 3rem 5%;">
+  <div style="text-align: center;">
+    <h2 class="section-title">Casino trực tuyến & <span class="glow-text">Game bài đỉnh cao</span></h2>
+    <p class="section-sub">Hợp tác với những tên tuổi lớn: BBIN, CQ9, AG… hàng trăm slot game, live casino chân thực</p>
+  </div>
+  <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 2rem; margin-top: 2rem;">
+    <div class="glass-card" style="padding: 1.5rem 2rem; text-align: center; width: 180px;"><i class="fas fa-crown" style="font-size: 2.5rem; color:#F9B81B;"></i><h3 style="margin-top:0.8rem;">BBIN</h3><small>Game bài đẳng cấp</small></div>
+    <div class="glass-card" style="padding: 1.5rem 2rem; text-align: center; width: 180px;"><i class="fas fa-dragon" style="font-size: 2.5rem; color:#F9B81B;"></i><h3 style="margin-top:0.8rem;">CQ9</h3><small>Slot nổ hũ triệu view</small></div>
+    <div class="glass-card" style="padding: 1.5rem 2rem; text-align: center; width: 180px;"><i class="fas fa-gem" style="font-size: 2.5rem; color:#F9B81B;"></i><h3 style="margin-top:0.8rem;">AG</h3><small>Live casino thực tế</small></div>
+    <div class="glass-card" style="padding: 1.5rem 2rem; text-align: center; width: 180px;"><i class="fas fa-robot" style="font-size: 2.5rem; color:#F9B81B;"></i><h3 style="margin-top:0.8rem;">Evolution</h3><small>Dealer xinh, bàn chơi sang</small></div>
+  </div>
+</section>
+
+<!-- WHY BSPORT : security & features -->
+<section style="padding: 2rem 5% 3rem;">
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap: 2rem;">
+    <div class="glass-card" style="padding: 2rem;"><i class="fas fa-lock" style="font-size: 2.2rem; color:#F9B81B; margin-bottom: 1rem;"></i><h3>Bảo mật SSL 128-bit</h3><p>Dữ liệu được mã hóa tối đa, an toàn tuyệt đối như ngân hàng số.</p></div>
+    <div class="glass-card" style="padding: 2rem;"><i class="fas fa-check-double" style="font-size: 2.2rem; color:#F9B81B; margin-bottom: 1rem;"></i><h3>Giấy phép PAGCOR</h3><p>Hoạt động minh bạch, chịu sự giám sát bởi tổ chức uy tín Philippines.</p></div>
+    <div class="glass-card" style="padding: 2rem;"><i class="fas fa-wallet" style="font-size: 2.2rem; color:#F9B81B; margin-bottom: 1rem;"></i><h3>Giao dịch siêu tốc</h3><p>Nạp rút chỉ 2-5 phút, đa dạng phương thức: ngân hàng, thẻ cào, ví điện tử.</p></div>
+    <div class="glass-card" style="padding: 2rem;"><i class="fas fa-headset" style="font-size: 2.2rem; color:#F9B81B; margin-bottom: 1rem;"></i><h3>CSKH 24/7</h3><p>Đội ngũ hỗ trợ nhiệt tình, giải đáp mọi thắc mắc tức thì.</p></div>
+  </div>
+</section>
+
+<!-- call to action banner -->
+<div style="background: linear-gradient(120deg, #101826, #0A0F1C); margin: 1rem 5% 2rem; border-radius: 40px; padding: 3rem 2rem; text-align: center; border: 1px solid rgba(249,184,27,0.3);">
+  <h2 style="font-size: 2rem;">Trở thành thành viên <span class="glow-text">Bsport</span> ngay hôm nay</h2>
+  <p style="margin: 1rem auto; max-width: 600px;">Nhận ưu đãi chào mừng hấp dẫn, trải nghiệm sảnh cược thể thao đỉnh cao & casino trực tuyến đẳng cấp.</p>
+  <button class="btn-primary" style="padding: 14px 40px; font-size: 1.1rem;" onclick="window.open('https://bsport.vin/', '_blank')"><i class="fas fa-arrow-right"></i> ĐĂNG KÝ MIỄN PHÍ</button>
+</div>
+
+<!-- footer with address, hotline, socials -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <h3 style="margin-bottom: 1rem;"><i class="fas fa-shield-alt"></i> Bsport.vin</h3>
+      <p>Nhà cái cá cược trực tuyến hàng đầu Châu Á, cấp phép PAGCOR, hơn 3.5 triệu người tin dùng.</p>
+      <div class="social-links" style="margin-top: 1rem;">
+        <a href="https://www.instagram.com/bsportvin1" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a href="https://www.youtube.com/@bsportvin1" target="_blank"><i class="fab fa-youtube"></i></a>
+        <a href="https://twitter.com/bsportvin1" target="_blank"><i class="fab fa-twitter"></i></a>
+        <a href="https://www.pinterest.com/bsportvin1" target="_blank"><i class="fab fa-pinterest"></i></a>
+        <a href="https://www.twitch.tv/bsportvin1" target="_blank"><i class="fab fa-twitch"></i></a>
+        <a href="https://medium.com/@bsportvin1" target="_blank"><i class="fab fa-medium"></i></a>
+      </div>
+    </div>
+    <div>
+      <h3>Liên hệ</h3>
+      <p><i class="fas fa-map-marker-alt"></i> 58 Tân Thới Nhì 9, Xuân Thới Sơn, Hồ Chí Minh, Việt Nam</p>
+      <p><i class="fas fa-phone-alt"></i> Hotline: <a href="tel:0338437051" style="color:#F9B81B; text-decoration: none;">0338 437 051</a></p>
+      <p><i class="fas fa-envelope"></i> support@bsport.vin</p>
+    </div>
+    <div>
+      <h3>Về chúng tôi</h3>
+      <ul style="list-style: none; line-height: 2;">
+        <li><a href="#" style="color:#B9C3D4; text-decoration: none;">Giới thiệu</a></li>
+        <li><a href="#" style="color:#B9C3D4; text-decoration: none;">Chính sách bảo mật</a></li>
+        <li><a href="#" style="color:#B9C3D4; text-decoration: none;">Điều khoản & Điều kiện</a></li>
+        <li><a href="#" style="color:#B9C3D4; text-decoration: none;">Trách nhiệm giải trí</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Đối tác chiến lược</h3>
+      <div style="display: flex; gap: 0.8rem; flex-wrap: wrap; margin-top: 0.5rem;">
+        <span class="badge-pagcor" style="background:#1A2538;">BBIN</span>
+        <span class="badge-pagcor" style="background:#1A2538;">CQ9</span>
+        <span class="badge-pagcor" style="background:#1A2538;">AG</span>
+        <span class="badge-pagcor" style="background:#1A2538;">SBO</span>
+      </div>
+      <p style="margin-top: 1rem;"><i class="fas fa-certificate"></i> Chứng nhận bảo mật quốc tế</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Bsport.vin - Giải trí trực tuyến có trách nhiệm. Người chơi phải từ 18 tuổi trở lên. <br> 
+    Truy cập website chính thức: <a href="https://bsport.vin/" target="_blank" style="color:#F9B81B;">https://bsport.vin/</a> | <i class="fab fa-cc-visa"></i> <i class="fab fa-bitcoin"></i> Thanh toán an toàn</p>
+  </div>
+</footer>
+
+<!-- JS for mobile menu & simple scroll effects -->
+<script>
+  const menuBtn = document.getElementById('mobileMenuBtn');
+  const navLinks = document.getElementById('navLinks');
+  if(menuBtn) {
+    menuBtn.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+  }
+  // close menu when clicking any nav link
+  document.querySelectorAll('#navLinks a').forEach(link => {
+    link.addEventListener('click', () => {
+      navLinks.classList.remove('active');
+    });
+  });
+
+  // Smooth animation for cards on scroll (simple reveal)
+  const cards = document.querySelectorAll('.glass-card, .provider-card, .match-card');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0px)';
+      }
+    });
+  }, {threshold: 0.1});
+  cards.forEach(card => {
+    card.style.opacity = '0';
+    card.style.transform = 'translateY(25px)';
+    card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(card);
+  });
+  // pre-set some visible cards
+  window.addEventListener('load', () => {
+    document.querySelectorAll('.hero-left, .hero-right').forEach(el => {
+      el.style.opacity = '1';
+    });
+  });
+  // manually set hero elements
+  document.querySelector('.hero-left').style.opacity = '1';
+  document.querySelector('.hero-right').style.opacity = '1';
+</script>
+</body>
+</html>
